@@ -1,0 +1,152 @@
+/* ==========================================================================
+   Layout — containers, section rhythm, shared grids, reveal animation.
+   ========================================================================== */
+
+.container {
+  width: min(100% - 2.5rem, var(--container-max));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-9);
+}
+
+.section--alt {
+  background: var(--color-surface-soft);
+}
+
+.section__header {
+  max-width: var(--measure);
+  margin-block-end: var(--space-7);
+}
+
+.section__eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-rose);
+  margin-block-end: var(--space-2);
+}
+
+.section__title {
+  font-size: var(--text-2xl);
+  color: var(--color-ink);
+  margin-block-end: var(--space-4);
+}
+
+.section__intro,
+.section__lead p {
+  font-size: var(--text-lg);
+  color: var(--color-ink-soft);
+}
+
+.section__lead p + p {
+  margin-block-start: var(--space-4);
+}
+
+/* Two-column split: media beside steps, stacking on small screens. */
+.split {
+  display: grid;
+  gap: var(--space-7);
+  align-items: start;
+  margin-block: var(--space-7);
+}
+
+@media (min-width: 56rem) {
+  .split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  }
+
+  .split--reverse > :first-child {
+    order: 2;
+  }
+}
+
+.card-grid {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  margin-block: var(--space-7);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-soft);
+}
+
+.card h3 {
+  font-size: var(--text-xl);
+  color: var(--color-sage-deep);
+  margin-block-end: var(--space-3);
+}
+
+.card p {
+  color: var(--color-ink-soft);
+}
+
+/* Numbered step lists. */
+.steps {
+  list-style: none;
+  counter-reset: step;
+  padding: 0;
+  display: grid;
+  gap: var(--space-5);
+}
+
+.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-inline-start: 3.5rem;
+}
+
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-sage-soft);
+  color: var(--color-sage-deep);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+
+.steps h3 {
+  font-size: var(--text-xl);
+  margin-block-end: var(--space-2);
+}
+
+.steps p {
+  color: var(--color-ink-soft);
+}
+
+/* Scroll reveal — hidden only when JS is available to reveal it again. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+  transition-delay: calc(var(--reveal-index, 0) * 90ms);
+}
+
+.js [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

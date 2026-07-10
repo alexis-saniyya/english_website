@@ -1,0 +1,145 @@
+/* ==========================================================================
+   Design tokens — single source of truth for color, type, space, and motion.
+   Palette: warm cream + muted sage + dusty rose. All text/background pairs
+   meet WCAG AA (4.5:1 normal text, 3:1 large text) in both themes.
+   ========================================================================== */
+
+:root {
+  /* Color — surfaces */
+  --color-bg: #faf6f0;
+  --color-surface: #ffffff;
+  --color-surface-soft: #f2ece2;
+  --color-line: #e4dccd;
+
+  /* Color — ink */
+  --color-ink: #33302b;
+  --color-ink-soft: #5c564d;
+  --color-ink-faint: #77705f;
+
+  /* Color — sage (primary) */
+  --color-sage: #48685a;
+  --color-sage-deep: #35503f;
+  --color-sage-soft: #e3ebe3;
+  --color-sage-bright: #7fc8a0;
+
+  /* Color — rose (warmth) */
+  --color-rose: #a25a62;
+  --color-rose-muted: #c99a9d;
+  --color-rose-soft: #f4e6e4;
+  --color-rose-bright: #d95f5f;
+
+  /* Color — callout accents */
+  --color-tip-ink: #6b511e;
+  --color-tip-bg: #f7eed9;
+  --color-important-ink: #92433b;
+  --color-important-bg: #f8e9e5;
+  --color-why-ink: #3d5c4d;
+  --color-why-bg: #e7efe7;
+
+  /* Color — illustration helpers */
+  --color-skin: #ecc3a3;
+  --color-skin-deep: #d9a67f;
+  --color-wire: #b3a893;
+  --color-amber-mark: #d9a13f;
+  --color-blanket: #dce7dc;
+  --color-blanket-fold: #c8d9c8;
+  --color-blanket-wrap: #d2e0d2;
+  --color-blanket-edge: #8aa891;
+  --color-onesie: #f0e3e1;
+  --hero-glow-inner: #f6e8dd;
+  --hero-glow-outer: #faf6f0;
+
+  /* Focus */
+  --color-focus: #48685a;
+
+  /* Type — Fraunces for headings, Nunito Sans for body */
+  --font-heading: 'Fraunces Variable', georgia, serif;
+  --font-body: 'Nunito Sans Variable', -apple-system, 'Segoe UI', sans-serif;
+
+  --text-sm: 0.875rem;
+  --text-base: 1.0625rem;
+  --text-lg: 1.1875rem;
+  --text-xl: 1.375rem;
+  --text-2xl: clamp(1.6rem, 1.2rem + 1.6vw, 2.15rem);
+  --text-3xl: clamp(2.4rem, 1.6rem + 3.6vw, 4rem);
+
+  --leading-body: 1.65;
+  --leading-tight: 1.15;
+
+  /* Space — 4px rhythm */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+
+  /* Shape & elevation */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.875rem;
+  --radius-lg: 1.5rem;
+  --radius-pill: 999px;
+  --shadow-soft: 0 1px 2px rgb(51 48 43 / 6%), 0 10px 30px rgb(51 48 43 / 8%);
+
+  /* Motion */
+  --dur-quick: 200ms;
+  --dur-reveal: 550ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  /* Layout */
+  --nav-height: 4rem;
+  --container-max: 68rem;
+  --measure: 65ch;
+
+  color-scheme: light dark;
+}
+
+/* Dark theme: desaturated, warm-toned variants (not simple inversion). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #201e1b;
+    --color-surface: #2a2723;
+    --color-surface-soft: #262320;
+    --color-line: #3d3830;
+
+    --color-ink: #ece7df;
+    --color-ink-soft: #c2bab0;
+    --color-ink-faint: #a49b8e;
+
+    --color-sage: #9fc0ad;
+    --color-sage-deep: #c5dccf;
+    --color-sage-soft: #2e3a33;
+    --color-sage-bright: #7fc8a0;
+
+    --color-rose: #d89aa0;
+    --color-rose-muted: #8a5f63;
+    --color-rose-soft: #3a2d2e;
+    --color-rose-bright: #e08585;
+
+    --color-tip-ink: #e2c37c;
+    --color-tip-bg: #352f24;
+    --color-important-ink: #e5a196;
+    --color-important-bg: #392823;
+    --color-why-ink: #b3ceba;
+    --color-why-bg: #29332c;
+
+    --color-skin: #c69b77;
+    --color-skin-deep: #a97e58;
+    --color-wire: #857b66;
+    --color-amber-mark: #c99a45;
+    --color-blanket: #3b463b;
+    --color-blanket-fold: #465446;
+    --color-blanket-wrap: #414e41;
+    --color-blanket-edge: #7d9b84;
+    --color-onesie: #4a3d3b;
+    --hero-glow-inner: #322b24;
+    --hero-glow-outer: #201e1b;
+
+    --color-focus: #9fc0ad;
+
+    --shadow-soft: 0 1px 2px rgb(0 0 0 / 25%), 0 10px 30px rgb(0 0 0 / 35%);
+  }
+}

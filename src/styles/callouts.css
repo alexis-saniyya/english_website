@@ -1,0 +1,87 @@
+/* ==========================================================================
+   Callouts (Tip / Important / Why it works) and the recurring nurse badge.
+   Each pairs an icon-free label with color so meaning never rides on color alone.
+   ========================================================================== */
+
+.callout {
+  max-width: var(--measure);
+  margin-block: var(--space-5);
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-md);
+  border-inline-start: 4px solid currentColor;
+}
+
+.callout__label {
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-block-end: var(--space-2);
+}
+
+.callout--tip {
+  background: var(--color-tip-bg);
+  color: var(--color-tip-ink);
+}
+
+.callout--important {
+  background: var(--color-important-bg);
+  color: var(--color-important-ink);
+}
+
+.callout--why {
+  background: var(--color-why-bg);
+  color: var(--color-why-ink);
+}
+
+.callout p:not(.callout__label) {
+  color: var(--color-ink);
+}
+
+.callout a {
+  color: inherit;
+  font-weight: 700;
+}
+
+/* Recurring "Check with your nurse" badge. */
+.nurse-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  background: var(--color-rose-soft);
+  color: var(--color-rose);
+  border: 1.5px solid color-mix(in srgb, var(--color-rose) 35%, transparent);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.nurse-badge__icon {
+  width: 1.1em;
+  height: 1.1em;
+  flex-shrink: 0;
+}
+
+.nurse-badge--large {
+  font-size: var(--text-lg);
+  padding: var(--space-4) var(--space-6);
+}
+
+.nurse-badge-row {
+  margin-block-start: var(--space-5);
+}
+
+.badge-intro {
+  margin-block-start: var(--space-7);
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+}
+
+.badge-intro figcaption {
+  color: var(--color-ink-faint);
+  font-size: var(--text-sm);
+  max-width: 45ch;
+}

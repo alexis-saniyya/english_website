@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Footer — the quiet, warm close.
+   ========================================================================== */
+
+.site-footer {
+  background: var(--color-sage-soft);
+  padding-block: var(--space-9);
+}
+
+.site-footer__inner {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: center;
+  text-align: center;
+}
+
+.site-footer__inner p {
+  max-width: 58ch;
+  color: var(--color-ink-soft);
+}
+
+.site-footer__mark {
+  width: 3rem;
+  height: 3rem;
+}
+
+.site-footer__title {
+  font-size: var(--text-2xl);
+  color: var(--color-ink);
+}
+
+.site-footer__personal {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: var(--text-lg);
+  color: var(--color-sage-deep);
+}
+
+.site-footer__meta {
+  margin-block-start: var(--space-5);
+  font-size: var(--text-sm);
+  color: var(--color-ink-faint);
+}

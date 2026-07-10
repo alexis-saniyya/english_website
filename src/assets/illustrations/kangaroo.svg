@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 640" role="img" aria-label="A parent holds a baby chest-to-chest in kangaroo care, cords routed to one side with slack.">
+  <style>
+    .breathe {
+      transform-origin: 280px 400px;
+      animation: breathe 5s ease-in-out infinite;
+    }
+    .heart {
+      transform-origin: 388px 268px;
+      animation: heartbeat 5s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.012); }
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .breathe, .heart { animation: none; }
+    }
+  </style>
+
+  <rect width="560" height="640" fill="#faf6f0"/>
+
+  <!-- Soft glow behind the pair -->
+  <ellipse cx="280" cy="360" rx="240" ry="270" fill="#f6e8dd"/>
+
+  <g class="breathe">
+    <!-- Parent: shoulders and chest -->
+    <path d="M60 640 C60 430 140 320 280 320 C420 320 500 430 500 640 Z" fill="#48685a"/>
+    <!-- Parent's open collar showing skin for skin-to-skin -->
+    <path d="M200 340 C230 420 330 420 360 340 C330 370 230 370 200 340 Z" fill="#ecc3a3"/>
+    <circle cx="280" cy="252" r="78" fill="#ecc3a3"/>
+    <path d="M216 210 A80 80 0 0 1 344 210 C330 178 230 178 216 210 Z" fill="#5c564d"/>
+    <!-- Parent looking down: closed, calm eyes -->
+    <path d="M250 258 q9 8 18 0" stroke="#33302b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M292 258 q9 8 18 0" stroke="#33302b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M268 292 q12 8 24 0" stroke="#a25a62" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+    <!-- Baby resting diagonally on the chest -->
+    <g>
+      <ellipse cx="278" cy="448" rx="74" ry="96" fill="#ecc3a3" transform="rotate(-12 278 448)"/>
+      <circle cx="238" cy="368" r="46" fill="#ecc3a3"/>
+      <path d="M222 370 q7 7 14 0" stroke="#33302b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M244 370 q7 7 14 0" stroke="#33302b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <!-- Blanket over baby's back -->
+      <path d="M212 476 C230 396 330 380 362 452 C380 512 330 566 276 556 C232 548 204 516 212 476 Z" fill="#dce7dc" stroke="#8aa891" stroke-width="3"/>
+      <!-- Parent's hand supporting baby's back -->
+      <path d="M330 470 C368 452 392 476 384 512 C378 540 348 552 326 538 C306 524 306 486 330 470 Z" fill="#e0af8a"/>
+    </g>
+
+    <!-- Cords routed off to one side, with a slack loop -->
+    <path d="M258 500 C190 520 150 500 120 540 C96 572 110 610 96 640" stroke="#b3a893" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <path d="M120 540 C104 560 132 576 142 556" stroke="#b3a893" stroke-width="5" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- Small warm heart between them -->
+  <path class="heart" d="M388 280 c-11-7-19-14.5-19-23 0-6 4.7-10.5 10.5-10.5 3.3 0 6.3 1.5 8.5 4 2.2-2.5 5.2-4 8.5-4 5.8 0 10.5 4.5 10.5 10.5 0 8.5-8 16-19 23Z" fill="#a25a62"/>
+</svg>

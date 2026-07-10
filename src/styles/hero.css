@@ -1,0 +1,125 @@
+/* ==========================================================================
+   Hero — calm opening scene with scroll-linked parallax layers.
+   The layers read --scene-progress (0 at top, 1 when scrolled past),
+   written by src/modules/scrollScene.ts. Static and lovely without JS.
+   ========================================================================== */
+
+.hero {
+  min-height: calc(100svh - var(--nav-height));
+  display: grid;
+  align-items: center;
+  overflow: clip;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 20%, var(--hero-glow-inner), transparent 70%),
+    var(--color-bg);
+}
+
+.hero__inner {
+  width: min(100% - 2.5rem, var(--container-max));
+  margin-inline: auto;
+  display: grid;
+  gap: var(--space-6);
+  padding-block: var(--space-7);
+  text-align: center;
+  justify-items: center;
+}
+
+.hero__art {
+  width: min(100%, 34rem);
+}
+
+/* Scroll-linked drift: each layer rises at a different rate (transform only). */
+.js .hero__layer--back {
+  transform: translateY(calc(var(--scene-progress, 0) * -3rem));
+}
+
+.js .hero__layer--hands {
+  transform: translateY(calc(var(--scene-progress, 0) * 5rem));
+}
+
+.js .hero__layer--baby {
+  transform: translateY(calc(var(--scene-progress, 0) * 8rem));
+}
+
+.js .hero__copy {
+  opacity: calc(1 - var(--scene-progress, 0) * 1.4);
+  transform: translateY(calc(var(--scene-progress, 0) * 2.5rem));
+}
+
+.hero__eyebrow {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-rose);
+}
+
+.hero__title {
+  font-size: var(--text-3xl);
+  font-weight: 500;
+  color: var(--color-ink);
+  margin-block: var(--space-3);
+}
+
+.hero__subtitle {
+  font-size: var(--text-xl);
+  color: var(--color-ink-soft);
+  max-width: 34ch;
+  margin-inline: auto;
+}
+
+.hero__scroll-cue {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-6);
+  font-size: var(--text-sm);
+  color: var(--color-ink-faint);
+}
+
+.hero__scroll-cue svg {
+  animation: cue-bob 2.4s var(--ease-out) infinite;
+}
+
+@keyframes cue-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(0.4rem);
+  }
+}
+
+/* Gentle breathing on the swaddled baby. */
+.breathing {
+  transform-origin: 50% 60%;
+  animation: breathe 4.5s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.015);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__scroll-cue svg,
+  .breathing {
+    animation: none;
+  }
+
+  .js .hero__layer--back,
+  .js .hero__layer--hands,
+  .js .hero__layer--baby,
+  .js .hero__copy {
+    transform: none;
+    opacity: 1;
+  }
+}

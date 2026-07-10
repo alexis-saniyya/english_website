@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 640" role="img" aria-label="The hands-on containment hold: one hand cupping the baby's head, one resting on the bottom, with calm rings around them.">
+  <style>
+    .ring {
+      transform-origin: 280px 330px;
+      animation: calm 6s ease-in-out infinite;
+      opacity: 0.5;
+    }
+    .ring--outer { animation-delay: 1.2s; }
+    @keyframes calm {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.045); opacity: 0.22; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ring, .ring--outer { animation: none; }
+    }
+  </style>
+
+  <rect width="560" height="640" fill="#faf6f0"/>
+
+  <!-- Calm rings -->
+  <circle class="ring ring--outer" cx="280" cy="330" r="252" fill="none" stroke="#e3ebe3" stroke-width="10"/>
+  <circle class="ring" cx="280" cy="330" r="206" fill="none" stroke="#e3ebe3" stroke-width="8"/>
+
+  <!-- Nest / bedding -->
+  <ellipse cx="280" cy="340" rx="180" ry="230" fill="#f2ece2" stroke="#e4dccd" stroke-width="3"/>
+
+  <!-- Baby, lying settled -->
+  <g>
+    <ellipse cx="280" cy="368" rx="88" ry="120" fill="#dce7dc"/>
+    <path d="M206 330 C260 366 300 366 354 330" stroke="#8aa891" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.6"/>
+    <circle cx="280" cy="222" r="62" fill="#ecc3a3"/>
+    <path d="M256 226 q8 8 16 0" stroke="#33302b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M288 226 q8 8 16 0" stroke="#33302b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M270 252 q10 7 20 0" stroke="#a25a62" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <circle cx="246" cy="240" r="7" fill="#f4e6e4"/>
+    <circle cx="314" cy="240" r="7" fill="#f4e6e4"/>
+  </g>
+
+  <!-- Hand cupping the head (above) -->
+  <path d="M212 148 C238 118 306 112 340 142 C362 162 366 190 352 204 C316 178 262 174 226 196 C204 184 200 164 212 148 Z" fill="#e0af8a"/>
+
+  <!-- Hand resting on the bottom (below) -->
+  <path d="M216 470 C252 452 312 452 344 472 C366 488 366 514 348 526 C314 508 254 508 224 528 C202 514 200 486 216 470 Z" fill="#e0af8a"/>
+</svg>

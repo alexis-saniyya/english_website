@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405" role="img" aria-label="A hand gently gathers three monitor cords into one loose bundle.">
+  <style>
+    .cord { fill: none; stroke: #b3a893; stroke-width: 5; stroke-linecap: round; }
+    .cord--top { animation: gather-down 7s ease-in-out infinite; }
+    .cord--bottom { animation: gather-up 7s ease-in-out infinite; }
+    .hand { animation: hand-in 7s ease-in-out infinite; }
+    .band { opacity: 0; animation: band-in 7s ease-in-out infinite; }
+
+    @keyframes gather-down {
+      0%, 20% { transform: translateY(0); }
+      45%, 75% { transform: translateY(58px); }
+      95%, 100% { transform: translateY(0); }
+    }
+    @keyframes gather-up {
+      0%, 20% { transform: translateY(0); }
+      45%, 75% { transform: translateY(-58px); }
+      95%, 100% { transform: translateY(0); }
+    }
+    @keyframes hand-in {
+      0%, 12% { transform: translateY(-190px); opacity: 0; }
+      30% { opacity: 1; }
+      45%, 75% { transform: translateY(0); opacity: 1; }
+      92%, 100% { transform: translateY(-190px); opacity: 0; }
+    }
+    @keyframes band-in {
+      0%, 40% { opacity: 0; }
+      55%, 75% { opacity: 1; }
+      90%, 100% { opacity: 0; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cord--top, .cord--bottom, .hand, .band { animation: none; }
+      .cord--top { transform: translateY(58px); }
+      .cord--bottom { transform: translateY(-58px); }
+      .hand { transform: translateY(0); opacity: 1; }
+      .band { opacity: 1; }
+    }
+  </style>
+
+  <rect width="720" height="405" fill="#faf6f0"/>
+
+  <!-- Bassinet edge, hinting where the cords come from -->
+  <rect x="-40" y="60" width="150" height="285" rx="40" fill="#f2ece2" stroke="#e4dccd" stroke-width="3"/>
+
+  <!-- Cords -->
+  <path class="cord cord--top" d="M110 140 C240 120 330 160 470 140 C550 130 610 145 680 138"/>
+  <path class="cord" d="M110 200 C250 190 340 215 480 200 C560 192 620 205 680 200"/>
+  <path class="cord cord--bottom" d="M110 262 C240 285 340 245 480 265 C560 275 620 258 680 262"/>
+
+  <!-- Soft gathering band -->
+  <g class="band">
+    <ellipse cx="380" cy="202" rx="26" ry="46" fill="none" stroke="#c99a9d" stroke-width="7"/>
+  </g>
+
+  <!-- Gentle hand, drawn as a soft petal -->
+  <g class="hand">
+    <path d="M352 96 C400 92 434 130 428 178 C424 214 402 238 376 244 C348 250 322 230 318 196 C313 152 322 108 352 96 Z" fill="#ecc3a3"/>
+    <path d="M330 118 C336 106 348 98 360 96 M322 150 C326 140 330 132 338 124" stroke="#d9a67f" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>

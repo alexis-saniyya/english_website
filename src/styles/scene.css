@@ -1,0 +1,193 @@
+/* ==========================================================================
+   Swaddle scroll scene — the Apple-style set piece. While the tall .scene
+   wrapper scrolls, its inner stage stays pinned and steps through four
+   illustration frames driven by data-scene-step (set in scrollScene.ts).
+
+   Progressive enhancement: without JS (or with reduced motion) the scene
+   collapses to a simple grid of all four labeled frames.
+   ========================================================================== */
+
+/* --- Static fallback (default) ------------------------------------------ */
+.scene__layout {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.scene__stage {
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+.scene__frame {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+}
+
+.scene__steps {
+  list-style: none;
+  counter-reset: swaddle-step;
+  padding: 0;
+  display: grid;
+  gap: var(--space-5);
+  align-content: center;
+}
+
+.scene__step {
+  counter-increment: swaddle-step;
+  position: relative;
+  padding-inline-start: 3.5rem;
+}
+
+.scene__step::before {
+  content: counter(swaddle-step);
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: 0.1rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--color-sage-soft);
+  color: var(--color-sage-deep);
+  font-family: var(--font-heading);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  transition:
+    background-color var(--dur-quick) var(--ease-out),
+    color var(--dur-quick) var(--ease-out);
+}
+
+.scene__step h3 {
+  font-size: var(--text-xl);
+  margin-block-end: var(--space-2);
+}
+
+.scene__step p {
+  color: var(--color-ink-soft);
+}
+
+/* --- Enhanced pinned scene (JS + motion OK adds .scene--pinned) ---------- */
+.scene--pinned {
+  /* One viewport of travel per step keeps the pace unhurried. */
+  height: calc(var(--scene-step-count, 4) * 90vh + 40vh);
+}
+
+.scene--pinned .scene__sticky {
+  position: sticky;
+  top: var(--nav-height);
+  height: calc(100svh - var(--nav-height));
+  display: grid;
+  align-items: center;
+  overflow: clip;
+}
+
+.scene--pinned .scene__layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+}
+
+.scene--pinned .scene__stage {
+  display: grid;
+  grid-template-columns: none;
+  grid-template-areas: 'frame';
+  align-self: center;
+}
+
+.scene--pinned .scene__frame {
+  grid-area: frame;
+  border: none;
+  background: transparent;
+  max-height: calc(100svh - var(--nav-height) - 4rem);
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+.scene--pinned[data-scene-step='0'] .scene__frame[data-frame='0'],
+.scene--pinned[data-scene-step='1'] .scene__frame[data-frame='1'],
+.scene--pinned[data-scene-step='2'] .scene__frame[data-frame='2'],
+.scene--pinned[data-scene-step='3'] .scene__frame[data-frame='3'] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.scene--pinned .scene__step {
+  opacity: 0.35;
+  transition: opacity var(--dur-quick) var(--ease-out);
+}
+
+.scene--pinned[data-scene-step='0'] .scene__step[data-step='0'],
+.scene--pinned[data-scene-step='1'] .scene__step[data-step='1'],
+.scene--pinned[data-scene-step='2'] .scene__step[data-step='2'],
+.scene--pinned[data-scene-step='3'] .scene__step[data-step='3'] {
+  opacity: 1;
+}
+
+.scene--pinned[data-scene-step='0'] .scene__step[data-step='0']::before,
+.scene--pinned[data-scene-step='1'] .scene__step[data-step='1']::before,
+.scene--pinned[data-scene-step='2'] .scene__step[data-step='2']::before,
+.scene--pinned[data-scene-step='3'] .scene__step[data-step='3']::before {
+  background: var(--color-sage);
+  color: var(--color-bg);
+}
+
+/* On narrow screens the pinned layout stacks: art above, steps below. */
+@media (max-width: 55.9375rem) {
+  .scene--pinned .scene__layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .scene--pinned .scene__frame {
+    max-height: 44svh;
+    margin-inline: auto;
+  }
+
+  .scene--pinned .scene__steps {
+    display: grid;
+    grid-template-areas: 'step';
+  }
+
+  .scene--pinned .scene__step {
+    grid-area: step;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .scene--pinned[data-scene-step='0'] .scene__step[data-step='0'],
+  .scene--pinned[data-scene-step='1'] .scene__step[data-step='1'],
+  .scene--pinned[data-scene-step='2'] .scene__step[data-step='2'],
+  .scene--pinned[data-scene-step='3'] .scene__step[data-step='3'] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+/* Two-finger check nudge on the final frame. */
+.scene__check {
+  transform-origin: 210px 213px;
+  animation: check-press 2.8s ease-in-out infinite;
+}
+
+@keyframes check-press {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene__check {
+    animation: none;
+  }
+}

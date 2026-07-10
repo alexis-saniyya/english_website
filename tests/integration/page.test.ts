@@ -9,16 +9,31 @@ describe('page structure', () => {
 
   it('has every section the nav promises', () => {
     const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav-links] a')];
-    expect(links.length).toBe(6);
+    expect(links.length).toBe(7);
     for (const link of links) {
       const id = (link.getAttribute('href') ?? '').slice(1);
       expect(document.getElementById(id), `missing section #${id}`).not.toBeNull();
     }
   });
 
-  it('covers the six required guide sections', () => {
-    for (const id of ['before-you-start', 'equipment', 'holding', 'soothing', 'swaddling', 'ask-your-team']) {
+  it('covers the required guide sections', () => {
+    const ids = ['before-you-start', 'equipment', 'holding', 'soothing', 'swaddling', 'ask-your-team', 'references'];
+    for (const id of ids) {
       expect(document.getElementById(id), `missing #${id}`).not.toBeNull();
+    }
+  });
+
+  it('lists the three reference resources with safe external links', () => {
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('#references .resource__link')];
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      'https://familynursing.ucsf.edu/file/comfy-pdf-english-dec-17pdf',
+      'https://raisingchildren.net.au/newborns/premature-babies-sick-babies/connecting-communicating/helping-baby-feel-calm-in-the-nicu',
+      'https://www.tandfonline.com/doi/full/10.1080/14767058.2026.2648898#abstract',
+    ]);
+    for (const link of links) {
+      expect(link.target).toBe('_blank');
+      expect(link.rel).toContain('noopener');
+      expect(link.querySelector('.resource__title')?.textContent?.trim()).toBeTruthy();
     }
   });
 

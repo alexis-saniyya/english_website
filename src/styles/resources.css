@@ -1,0 +1,80 @@
+/* ==========================================================================
+   References & resources — external link cards.
+   ========================================================================== */
+
+.resources {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-5);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.resource__link {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  height: 100%;
+  padding: var(--space-6);
+  padding-inline-end: var(--space-8);
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  color: inherit;
+  text-decoration: none;
+  transition:
+    transform var(--dur-quick) var(--ease-out),
+    border-color var(--dur-quick) var(--ease-out);
+}
+
+.resource__link:hover {
+  transform: translateY(-3px);
+  border-color: var(--color-sage);
+}
+
+.resource__source {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-rose);
+}
+
+.resource__title {
+  font-family: var(--font-heading);
+  font-size: var(--text-xl);
+  font-weight: 560;
+  line-height: var(--leading-tight);
+  color: var(--color-ink);
+  text-wrap: balance;
+}
+
+.resource__link:hover .resource__title {
+  color: var(--color-sage-deep);
+}
+
+.resource__note {
+  font-size: var(--text-sm);
+  color: var(--color-ink-soft);
+}
+
+.resource__icon {
+  position: absolute;
+  inset-block-start: var(--space-5);
+  inset-inline-end: var(--space-5);
+  width: 1.25rem;
+  height: 1.25rem;
+  color: var(--color-ink-faint);
+}
+
+.resource__link:hover .resource__icon {
+  color: var(--color-sage-deep);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .resource__link:hover {
+    transform: none;
+  }
+}

@@ -43,6 +43,7 @@ src/
     base.css                Reset, typography, focus, reduced-motion handling
     layout.css              Container, section rhythm, grids, reveal animation
     nav.css ...             One file per component
+    resources.css           External reference cards (References and resources)
     print.css               Prints only the "questions for our nurse" card
   modules/
     scrollScene.ts          Apple-style scenes: hero parallax + pinned swaddle steps
@@ -100,8 +101,8 @@ the swaddle scene renders as a static, labeled 4-frame grid.
   `object-src 'none'`, `base-uri 'self'`, `form-action 'none'`.
 - No third-party requests at runtime (fonts self-hosted, audio synthesized on-device).
 - Dev/preview servers bind to `127.0.0.1` only, never exposed to the network.
-- The only external link (AAP source) uses `rel="noopener noreferrer"`; global
-  `referrer: no-referrer`.
+- Every external link (the AAP source and the References section) uses
+  `rel="noopener noreferrer"`; global `referrer: no-referrer`.
 - No forms, no storage, no cookies, no dynamic HTML injection (`innerHTML` unused).
 - `npm audit`: 0 vulnerabilities.
 

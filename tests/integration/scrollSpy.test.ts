@@ -10,6 +10,7 @@ const SECTION_TOPS: Record<string, number> = {
   soothing: 4800,
   swaddling: 6200,
   'ask-your-team': 9000,
+  references: 11000,
 };
 
 function activeLink(): string | null {
@@ -49,7 +50,7 @@ describe('scroll spy on the real page', () => {
 
     setScrollY(50000);
     window.dispatchEvent(new Event('scroll'));
-    expect(activeLink()).toBe('ask-your-team');
+    expect(activeLink()).toBe('references');
   });
 
   it('marks exactly one link current at a time', () => {

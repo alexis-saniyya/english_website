@@ -12,6 +12,7 @@ import './styles/callouts.css';
 import './styles/media.css';
 import './styles/scene.css';
 import './styles/questions.css';
+import './styles/resources.css';
 import './styles/footer.css';
 import './styles/print.css';
 
